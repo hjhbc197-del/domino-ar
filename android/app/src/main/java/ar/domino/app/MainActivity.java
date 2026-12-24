@@ -2,7 +2,6 @@ package ar.domino.app;
 
 import android.app.Activity;
 import android.os.Bundle;
-import android.view.View;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
@@ -19,9 +18,10 @@ public class MainActivity extends Activity {
         s.setDomStorageEnabled(true);
         s.setLoadWithOverviewMode(true);
         s.setUseWideViewPort(true);
+        s.setMediaPlaybackRequiresUserGesture(false);
         web.setWebViewClient(new WebViewClient());
         setContentView(web);
-        web.loadUrl("https://hjhbc197-del.github.io/domino-ar/");
+        web.loadUrl("https://domino-room-ce.app.pally.site/");
     }
 
     @Override
