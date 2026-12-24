@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>دومينو العرب</title>
+<style>html,body{margin:0;height:100%;background:#0b3d2e;color:#f2ede3;font-family:Tahoma,sans-serif}#s{display:grid;place-items:center;height:100%;text-align:center;padding:24px;font-size:16px}</style>
+</head><body><div id="s">… جاري تحميل اللعبة</div>
+<script>
+(async function(){
+  var el=document.getElementById('s');
+  try{
+    var parts=[];
+    for(var i=1;i<=5;i++){
+      var r=await fetch('p'+i+'.txt',{cache:'no-store'});
+      if(!r.ok) throw new Error('الجزء '+i+' ما تحمّل ('+r.status+')');
+      parts.push(new Uint8Array(await r.arrayBuffer()));
+    }
+    var total=parts.reduce(function(a,b){return a+b.length;},0);
+    var all=new Uint8Array(total),o=0;
+    parts.forEach(function(p){all.set(p,o);o+=p.length;});
+    var stream=new Blob([all]).stream().pipeThrough(new DecompressionStream('gzip'));
+    var html=await new Response(stream).text();
+    document.open();document.write(html);document.close();
+  }catch(e){ el.textContent='تعذّر تشغيل اللعبة: '+(e&&e.message?e.message:e); }
+})();
+</script></body></html>
