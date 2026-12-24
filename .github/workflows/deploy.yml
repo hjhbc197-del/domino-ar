@@ -15,19 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download game
-        run: |
-          curl -fsSL --retry 3 -o index.html "[[file-download-link-M6SV]]"
-          ls -la index.html
-      - name: Prepare site
-        run: |
-          mkdir -p site
-          cp index.html site/index.html
-          rm -f index.html
-          cp -r . site/ 2>/dev/null || true
+      - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: .
   deploy:
     needs: build
     runs-on: ubuntu-latest
